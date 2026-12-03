@@ -1,0 +1,37 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "io.github.h1ddenadm1n.obscuretester"
+    compileSdk 37
+
+    defaultConfig {
+        applicationId "io.github.h1ddenadm1n.obscuretester"
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        debug {
+            // Debug signing only: this APK is a local test harness, never distributed.
+            minifyEnabled false
+        }
+        release {
+            // Kept unobfuscated on purpose so logcat stays readable while debugging.
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError true
+        checkReleaseBuilds true
+    }
+}

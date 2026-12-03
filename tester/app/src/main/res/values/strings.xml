@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">ObscureTester</string>
+    <string name="subtitle">制造满足遮挡判定条件的全屏悬浮窗，用于验证 filterTouchesWhenObscured</string>
+    <string name="hint">用法：授予悬浮窗权限 → 开启悬浮窗 → 打开 GitHub 点击任意条目（预期无反应）→ 打开系统设置点击任意条目（预期正常）。</string>
+
+    <string name="permission_granted">悬浮窗权限：已授予</string>
+    <string name="permission_missing">悬浮窗权限：未授予</string>
+    <string name="btn_permission">授予悬浮窗权限</string>
+
+    <string name="btn_show">开启悬浮窗</string>
+    <string name="btn_hide">关闭悬浮窗</string>
+
+    <string name="label_alpha">Alpha：%1$.2f</string>
+    <string name="label_coverage">覆盖范围</string>
+    <string name="label_color">颜色</string>
+
+    <string-array name="coverage_entries">
+        <item>全屏（MATCH_PARENT）</item>
+        <item>上半屏</item>
+        <item>下半屏</item>
+    </string-array>
+
+    <string name="color_red">红</string>
+    <string name="color_green">绿</string>
+    <string name="color_blue">蓝</string>
+    <string name="color_yellow">黄</string>
+
+    <string name="btn_github">打开 GitHub</string>
+    <string name="btn_settings">打开系统设置</string>
+
+    <string name="alpha_warning">alpha 高于 0.8 时，系统会直接阻断穿过悬浮窗的触摸（maximumObscuringOpacityForTouch），此时「点不动」与模块无关。</string>
+    <string name="alpha_normal">alpha ≤ 0.8：触摸会穿透到下层窗口，遮挡标志仍然置位，这是需要验证的场景。</string>
+
+    <string name="channel_name">悬浮窗测试</string>
+    <string name="notification_title">全屏悬浮窗已开启</string>
+    <string name="notification_text">触摸穿透到下层，用于验证 WINDOW_IS_OBSCURED</string>
+    <string name="notification_action_hide">关闭悬浮窗</string>
+</resources>
