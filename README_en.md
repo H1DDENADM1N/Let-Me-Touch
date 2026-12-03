@@ -216,4 +216,4 @@ Signing: put `keystore.properties` (`storeFile` / `storePassword` / `keyAlias` /
 
 ## License
 
-Apache License 2.0 — see [LICENSE](LICENSE), [NOTICE](NOTICE), [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Apache License 2.0 — see [LICENSE](LICENSE), [NOTICE](NOTICE).

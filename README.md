@@ -255,4 +255,4 @@ Let-Me-Touch/
 
 ## 许可
 
-Apache License 2.0，见 [LICENSE](LICENSE)、[NOTICE](NOTICE)、[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
+Apache License 2.0，见 [LICENSE](LICENSE)、[NOTICE](NOTICE)。
