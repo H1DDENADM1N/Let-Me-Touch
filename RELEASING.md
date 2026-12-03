@@ -57,6 +57,7 @@ unzip -l app/build/outputs/apk/release/app-release.apk | grep META-INF/xposed
    - 支持的 Android 版本 / LSPosed API 版本；
    - 行为变更；
    - **安全提示**（本模块会关闭防点击劫持保护）。
+4. 源码仓库 Release 同时上传模块 APK 与 ObscureTester APK（tester 仅在此分发）；模块仓库 Release 只上传模块 APK。
 
 ## 4. Xposed-Modules-Repo 镜像
 
@@ -83,4 +84,4 @@ unzip -l app/build/outputs/apk/release/app-release.apk | grep META-INF/xposed
 - [ ] 默认 `enabled=false`、白名单为空
 - [ ] README 安全警告仍在首屏
 - [ ] 按 README 验证矩阵在真机跑过一遍
-- [ ] `tester/` 未被打进 Release 资产
+- [ ] `tester/` 仅打进源码仓库 Release，未打进模块仓库 Release 资产

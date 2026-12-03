@@ -109,7 +109,7 @@ Hooking `View.setFilterTouchesWhenObscured(boolean)` and forcing `false` was **r
 
 ## Verification matrix
 
-The companion harness lives in [`tester/`](tester/) (ObscureTester). It does one thing: create a full-screen overlay that satisfies the obscuring conditions. It is never distributed and never enters the LSPosed repository.
+The companion harness lives in [`tester/`](tester/) (ObscureTester). It does one thing: create a full-screen overlay that satisfies the obscuring conditions. Its APK is distributed only in the source repository Releases and never enters the LSPosed module repository.
 
 ### Baseline (module not installed)
 

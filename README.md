@@ -127,7 +127,7 @@ public boolean onFilterTouchEventForSecurity(MotionEvent event) {
 
 ## 验证矩阵
 
-配套的验证载体是 [`tester/`](tester/)（ObscureTester），它只做一件事：制造一个满足遮挡判定条件的全屏悬浮窗。**它不分发、不进模块仓库。**
+配套的验证载体是 [`tester/`](tester/)（ObscureTester），它只做一件事：制造一个满足遮挡判定条件的全屏悬浮窗。**验证 APK 只在源码仓库 Release 分发，不进 LSPosed 模块仓库。**
 
 ### 基线复现（不装模块）
 
