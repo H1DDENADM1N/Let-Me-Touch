@@ -1,5 +1,7 @@
 # Let-Me-Touch
 
+[简体中文](README.md) | [English](README_en.md)
+
 **Per-app bypass for obscured touch filtering** — an LSPosed module that stops `FLAG_WINDOW_IS_OBSCURED` from swallowing taps.
 
 > ⚠️ **This module disables a security protection.** It makes the selected apps unable to tell whether a tap came from a malicious overlay. Only enable it for apps you trust. See [Security](#security).

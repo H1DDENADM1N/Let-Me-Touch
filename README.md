@@ -1,5 +1,7 @@
 # Let-Me-Touch
 
+[简体中文](README.md) | [English](README_en.md)
+
 **按 App 精确放行「被遮挡」的触摸事件** —— 一个 LSPosed 模块，用来绕过 `FLAG_WINDOW_IS_OBSCURED` 造成的点击失效。
 
 > ⚠️ **这是关闭安全防护的模块。** 它会让所选 App 无法识别点击是否来自恶意悬浮窗。请只对你信任的 App 开启，详见 [安全与风险](#安全与风险)。
