@@ -4,6 +4,12 @@
 
 > ⚠️ **This module disables a security protection.** It makes the selected apps unable to tell whether a tap came from a malicious overlay. Only enable it for apps you trust. See [Security](#security).
 
+| Download / Releases | Link |
+| --- | --- |
+| LSPosed module page | https://modules.lsposed.org/module/io.github.h1ddenadm1n.letmetouch |
+| All versions / Releases | https://github.com/Xposed-Modules-Repo/io.github.h1ddenadm1n.letmetouch/releases |
+| Source code | https://github.com/H1DDENADM1N/Let-Me-Touch |
+
 ---
 
 ## The problem

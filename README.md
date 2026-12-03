@@ -4,6 +4,12 @@
 
 > ⚠️ **这是关闭安全防护的模块。** 它会让所选 App 无法识别点击是否来自恶意悬浮窗。请只对你信任的 App 开启，详见 [安全与风险](#安全与风险)。
 
+| 下载 / 发布 | 链接 |
+| --- | --- |
+| LSPosed 模块页 | https://modules.lsposed.org/module/io.github.h1ddenadm1n.letmetouch |
+| 全部版本 / Releases | https://github.com/Xposed-Modules-Repo/io.github.h1ddenadm1n.letmetouch/releases |
+| 源码 | https://github.com/H1DDENADM1N/Let-Me-Touch |
+
 ---
 
 ## 目录
