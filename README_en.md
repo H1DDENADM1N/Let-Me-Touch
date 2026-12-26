@@ -99,7 +99,7 @@ Afterwards:
 | Mode | Hook | Effect | Use |
 | --- | --- | --- | --- |
 | **Precise** (default) | `View.onFilterTouchEventForSecurity(MotionEvent)` → `true` | Only the framework decision is overridden; `MotionEvent` flags stay real | Everyday use |
-| **Compat** (experimental) | `MotionEvent.getFlags()` masks `FLAG_WINDOW_IS_OBSCURED` | Also defeats the app's own secondary checks | Diagnostics only |
+| **Compat** (experimental) | `MotionEvent.getFlags()` masks `FLAG_WINDOW_IS_OBSCURED` and `FLAG_WINDOW_IS_PARTIALLY_OBSCURED` (Android 10+) | Also defeats the app's own secondary checks | Diagnostics only |
 
 - Precise has the smallest blast radius: an app that inspects `getFlags()` itself still sees the truth.
 - Compat affects every `getFlags()` call in the process and may confuse other security logic, so it is opt-in and labelled experimental.

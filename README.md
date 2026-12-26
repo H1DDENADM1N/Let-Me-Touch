@@ -117,7 +117,7 @@ public boolean onFilterTouchEventForSecurity(MotionEvent event) {
 | 模式 | Hook 点 | 效果 | 建议 |
 | --- | --- | --- | --- |
 | **Precise**（默认） | `View.onFilterTouchEventForSecurity(MotionEvent)` → `true` | 只让框架的过滤决策失效，`MotionEvent` 的标志保持真实 | 日常使用 |
-| **Compat**（实验性） | `MotionEvent.getFlags()` → 抹掉 `FLAG_WINDOW_IS_OBSCURED` | 连 App 自己读 flags 的二次判断也一并绕过 | 仅当 Precise 无效时排查用 |
+| **Compat**（实验性） | `MotionEvent.getFlags()` → 抹掉 `FLAG_WINDOW_IS_OBSCURED` 和 `FLAG_WINDOW_IS_PARTIALLY_OBSCURED` (Android 10+) | 连 App 自己读 flags 的二次判断也一并绕过 | 仅当 Precise 无效时排查用 |
 
 - Precise 的侵入性最低：App 内部若还有自己的安全检查（读 `getFlags()`），仍然能看到真实值。
 - Compat 影响面更大：进程内所有 `getFlags()` 调用都受影响，可能导致 App 的其他安全逻辑误判。所以默认不启用，UI 里明确标注「实验性」。

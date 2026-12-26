@@ -121,7 +121,7 @@ public final class MainActivity extends Activity {
 
         TextView modeHint = text(
                 "Precise 只改框架的过滤决策（View.onFilterTouchEventForSecurity），事件本身不变；"
-                        + "Compat 还会抹掉 MotionEvent.getFlags() 里的 FLAG_WINDOW_IS_OBSCURED，"
+                        + "Compat 会隐藏直接遮挡和部分遮挡（Android 10 及以上）的标志，"
                         + "连 App 自己的二次判断也一并绕过。切换模式无需重启目标 App。",
                 12, false);
         modeHint.setAlpha(0.68f);
