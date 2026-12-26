@@ -21,7 +21,7 @@ public final class ModuleConfig {
 
     /** Bypass only {@code View.onFilterTouchEventForSecurity}. */
     public static final int MODE_PRECISE = 0;
-    /** Additionally strip {@code FLAG_WINDOW_IS_OBSCURED} from {@code MotionEvent.getFlags}. */
+    /** Mask direct and partial obscuration flags from {@code MotionEvent.getFlags}. */
     public static final int MODE_COMPAT = 1;
 
     public boolean enabled = false;

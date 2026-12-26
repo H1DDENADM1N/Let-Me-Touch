@@ -1,5 +1,6 @@
 package com.letmetouch;
 
+import android.os.Build;
 import android.util.Log;
 import android.view.MotionEvent;
 
@@ -21,14 +22,17 @@ import io.github.libxposed.api.XposedModule;
  *       {@code true} for obscured events, so the framework filter stops dropping them. The
  *       event itself keeps its flags.</li>
  *   <li><b>Compat</b>: {@code MotionEvent.getFlags()} has
- *       {@code FLAG_WINDOW_IS_OBSCURED} masked out, so the app's own second-guessing is
- *       bypassed as well. Experimental, wider blast radius.</li>
+ *       both direct and partial obscuration flags masked out for app-level checks.</li>
  * </ul>
  */
 final class TouchHooks {
     static final long REFRESH_INTERVAL_MS = 2000L;
 
     private static final String TAG = "LMT";
+
+    private static final int COMPAT_MASK = MotionEvent.FLAG_WINDOW_IS_OBSCURED
+            | (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q
+                    ? MotionEvent.FLAG_WINDOW_IS_PARTIALLY_OBSCURED : 0);
 
     private final XposedModule module;
     private final String packageName;
@@ -108,8 +112,7 @@ final class TouchHooks {
     }
 
     /**
-     * Mode B: strip {@code FLAG_WINDOW_IS_OBSCURED} from every {@code MotionEvent.getFlags()}
-     * result in this process.
+     * Mode B: hide both kinds of obscuration while preserving unrelated flags.
      */
     private boolean installFlagsHook(ClassLoader loader) {
         Class<?> motionEvent = Reflect.findClass("android.view.MotionEvent", loader);
@@ -127,7 +130,7 @@ final class TouchHooks {
                                 return chain.proceed();
                             }
                             int flags = (Integer) chain.proceed();
-                            if ((flags & MotionEvent.FLAG_WINDOW_IS_OBSCURED) == 0) {
+                            if ((flags & COMPAT_MASK) == 0) {
                                 return flags;
                             }
                             int count = masked.incrementAndGet();
@@ -135,7 +138,7 @@ final class TouchHooks {
                                 log("compat mask count=" + count + " flags=0x"
                                         + Integer.toHexString(flags));
                             }
-                            return flags & ~MotionEvent.FLAG_WINDOW_IS_OBSCURED;
+                            return flags & ~COMPAT_MASK;
                         } catch (Throwable error) {
                             log("compat hook error: " + error);
                             return chain.proceed();
